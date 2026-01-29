@@ -11,9 +11,9 @@ rf_heat = joblib.load("rf_heat_model.pkl")
 # ==============================
 # Streamlit App
 # ==============================
-st.title("Random Forest Strength Predictor")
+st.title("GPC Strength Predictor")
 st.write(
-    "Predict Ambient Cured Strength or Heat Cured Strength of the mixture."
+    "Prediction of Ambient and Heat Cured Strength of GPC mixture."
 )
 
 # ==============================
@@ -71,3 +71,11 @@ if st.button("Predict Strength"):
         prediction = rf_heat.predict(input_df)[0]
 
     st.success(f"Predicted {model_choice}: {prediction:.2f} MPa")
+st.markdown("---")
+st.markdown(
+    "<p style='text-align:center; font-size:16px;'>"
+    "This GUI has been prepared by <b>Prabhjot Singh</b> and <b>Harpal Singh</b>."
+    "</p>",
+    unsafe_allow_html=True
+)
+
